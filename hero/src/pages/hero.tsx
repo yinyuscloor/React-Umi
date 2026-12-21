@@ -18,4 +18,6 @@ function HeroPage({ hero, dispatch }: any) {
   );
 }
 
+// 从全局 state 中取出 hero，注入 HeroPage，同时提供 dispatch。
+// 最后默认导出连接了 Dva 数据的页面组件。
 export default connect(({ hero }: any) => ({ hero }))(HeroPage);
