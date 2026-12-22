@@ -1,19 +1,32 @@
 import { connect } from 'umi';
+import { Col, Row } from 'antd';
+import styles from './index.less';
 
-function HeroPage({ hero, dispatch }: any) {
-  const loadLocalData = () => {
-    dispatch({
-      type: 'hero/save',
-      payload: {
-        heros: [{ ename: 105, cname: '廉颇'}],
-      },
-    });
-  };
+interface Hero {
+  ename: number;
+  cname: string;
+  title: string;
+  hero_type: number;
+}
+
+function HeroPage({ hero }: any) {
+  const heros: Hero[] = hero.heros ?? [];
 
   return (
-    <div>
-      <button onClick={loadLocalData}>加载本地数据</button>
-      <pre>{JSON.stringify(hero, null, 2)}</pre>
+    <div className={styles.normal}>
+      <Row gutter={[16, 16]}>
+        {[...heros].reverse().map((item) => (
+          <Col xs={12} sm={8} md={6} lg={4} key={item.ename}>
+            <div className={styles.heroItem}>
+              <img
+                src={`https://game.gtimg.cn/images/yxzj/img201606/heroimg/${item.ename}/${item.ename}.jpg`}
+                alt={item.cname}
+              />
+              <p>{item.cname}</p>
+            </div>
+          </Col>
+        ))}
+      </Row>
     </div>
   );
 }

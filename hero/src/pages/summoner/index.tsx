@@ -1,19 +1,29 @@
 import { connect } from 'umi';
+import { Col, Row } from 'antd';
+import styles from './index.less';
 
-function SummonerPage({ summoner, dispatch }: any) {
-  const loadLocalData = () => {
-    dispatch({
-      type: 'summoner/save',
-      payload: {
-        summoners: [{ summoner_id: 80104, summoner_name: '惩击'}],
-      },
-    });
-  };
+interface Summoner {
+  summoner_id: number;
+  summoner_name: string;
+}
+
+function SummonerPage({ summoner }: any) {
+  const summoners: Summoner[] = summoner.summoners ?? [];
 
   return (
-    <div>
-      <button onClick={loadLocalData}>加载本地数据</button>
-      <pre>{JSON.stringify(summoner, null, 2)}</pre>
+    <div className={styles.normal}>
+      <Row gutter={[16, 16]}>
+        {[...summoners].reverse().map((item) => (
+          <Col xs={12} sm={8} md={6} lg={4} key={item.summoner_id}>
+            <div className={styles.heroItem}>
+              <img
+                src={`https://game.gtimg.cn/images/yxzj/img201606/summoner/${item.summoner_id}.jpg`}
+                alt={item.summoner_name}
+              />
+            </div>
+          </Col>
+        ))}
+      </Row>
     </div>
   );
 }
