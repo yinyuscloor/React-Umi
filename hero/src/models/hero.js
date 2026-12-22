@@ -37,7 +37,7 @@ export default {
             try {
                 const data = yield call (
                     request,
-                    'https://pvp.qq.com/web201605/js/herolist.json',
+                    '/api/pvp/herolist.json',
                 );
 
                 yield put({

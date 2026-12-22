@@ -9,4 +9,11 @@ export default defineConfig({
   antd: {},
   utoopack: {},
   dva: {},
+  proxy: {
+    '/api/pvp': {
+      target: 'https://pvp.qq.com',
+      changeOrigin: true,
+      pathRewrite: { '^/api/pvp': '/web201605/js' },
+    },
+  },
 });
