@@ -35,10 +35,13 @@ export default {
     effects: {
         *fetch(_action, { call, put }) {
             try {
-                const data = yield call (
-                    request,
-                    '/api/pvp/herolist.json',
-                );
+                const data = yield call (request, '/api/herolist.json', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json; charset=utf-8',
+                    },
+                    body: JSON.stringify({ ename: 105 }),
+                });
 
                 yield put({
                     type: 'save',
