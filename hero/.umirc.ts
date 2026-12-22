@@ -16,4 +16,11 @@ export default defineConfig({
       pathRewrite: { '^/api/pvp': '/web201605/js' },
     },
   },
+  conventionRoutes: {
+    exclude: [
+      /\/components\//,
+      /\/models\//,
+      /\/services\//,
+    ],
+  },
 });
