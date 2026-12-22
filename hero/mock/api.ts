@@ -1,8 +1,12 @@
 import { defineMock } from 'umi';
 import herolist from './herolist.json';
+import item from './item.json';
+import summoner from './summoner.json';
 
 export default defineMock({
-    'POST /api/herolist.json': (req, res) => {
+    'GET /api/herolist.json': herolist,
+
+    'POST /api/herodetails.json': (req, res) => {
         const ename = Number(req.body.ename);
         const hero = herolist.find((item) => item.ename === ename);
 
@@ -11,5 +15,8 @@ export default defineMock({
         }
 
         res.status(200).json(hero);
-    }
+    },
+
+    'GET /api/item.json': item,
+    'GET /api/summoner.json': summoner,
 });

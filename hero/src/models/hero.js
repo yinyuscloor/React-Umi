@@ -1,14 +1,10 @@
-import request from '../utils/request';
-
-const localData = [
-    { ename: 105, cname: '廉颇', title: '正义爆轰', hero_type: 3},
-    { ename: 106, cname: '小乔', title: '恋之微风', hero_type: 2},
-];
+import { getHeroDetails, queryHeroList } from '@/services/api';
 
 export default {
     namespace: 'hero',
     state: {
         heros: [],
+        heroDetail: null,
         error: '',
     },
     
@@ -35,26 +31,18 @@ export default {
     effects: {
         *fetch(_action, { call, put }) {
             try {
-                const data = yield call (request, '/api/herolist.json', {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json; charset=utf-8',
-                    },
-                    body: JSON.stringify({ ename: 105 }),
-                });
+                const herolist = yield call(queryHeroList);
+                const heroDetail = yield call(getHeroDetails, { ename: 105 })
 
                 yield put({
                     type: 'save',
-                    payload: { heros: data, error: '' },
+                    payload: { heros: herolist, heroDetail, error: '' },
                 });
             } catch (error) {
                 console.error(error);
                 yield put({
                     type: 'save',
-                    payload: {
-                        heros: localData,
-                        error: '网络数据不可用，当前展示本地数据。',
-                    },
+                    payload: {error: '网络数据不可用，当前展示本地数据。' },
                 });
             }
         },

@@ -1,10 +1,21 @@
-import React from 'react';
-import styles from './summoner.less';
+import { connect } from 'umi';
 
-export default function Page() {
+function SummonerPage({ summoner, dispatch }: any) {
+  const loadLocalData = () => {
+    dispatch({
+      type: 'summoner/save',
+      payload: {
+        summoners: [{ summoner_id: 80104, summoner_name: '惩击'}],
+      },
+    });
+  };
+
   return (
     <div>
-      <h1 className={styles.title}>Page summoner</h1>
+      <button onClick={loadLocalData}>加载本地数据</button>
+      <pre>{JSON.stringify(summoner, null, 2)}</pre>
     </div>
   );
 }
+
+export default connect(({ summoner }: any) => ({ summoner }))(SummonerPage);
