@@ -1,12 +1,15 @@
+import request from '../utils/request';
+
+const localData = [
+    { ename: 105, cname: '廉颇', title: '正义爆轰', hero_type: 3},
+    { ename: 106, cname: '小乔', title: '恋之微风', hero_type: 2},
+];
+
 export default {
     namespace: 'hero',
     state: {
         heros: [],
-    },
-    reducers: {
-        save(state, { payload }) {
-            return { ...state, ...payload };
-        },
+        error: '',
     },
     
     subscriptions: {
@@ -30,28 +33,33 @@ export default {
     },
 
     effects: {
-        *fetch(_action, { put }) {
-            // 准备英雄列表数据，当前使用本地静态数据。
-            const data = [
-                {
-                    ename: 105,
-                    cname: '廉颇',
-                    title: '正义爆轰',
-                    hero_type: 3,
-                },
-                {
-                    ename: 106,
-                    cname: '小乔',
-                    title: '恋之微风',
-                    hero_type: 2,
-                },
-            ];
+        *fetch(_action, { call, put }) {
+            try {
+                const data = yield call (
+                    request,
+                    'https://pvp.qq.com/web201605/js/herolist.json',
+                );
 
-            // 触发 save Reducer，将英雄列表写入 state.heros。
-            yield put({
-                type: 'save',
-                payload: { heros: data},
-            });
+                yield put({
+                    type: 'save',
+                    payload: { heros: data, error: '' },
+                });
+            } catch (error) {
+                console.error(error);
+                yield put({
+                    type: 'save',
+                    payload: {
+                        heros: localData,
+                        error: '网络数据不可用，当前展示本地数据。',
+                    },
+                });
+            }
+        },
+    },
+
+    reducers: {
+        save(state, { payload }) {
+            return { ...state, ...payload };
         },
     },
 };
