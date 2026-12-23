@@ -5,6 +5,7 @@ export default {
     state: {
         items: [],
         error: '',
+        filterKey: 0,
     },
     
     subscriptions: {

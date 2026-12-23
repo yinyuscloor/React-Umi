@@ -6,6 +6,7 @@ export default {
         heros: [],
         heroDetail: null,
         error: '',
+        filterKey: 0,
     },
     
     subscriptions: {
